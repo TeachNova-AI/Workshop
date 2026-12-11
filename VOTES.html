@@ -1,0 +1,736 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>نظرسنجی ارزیابی کارگاه آموزشی</title>
+  <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet" type="text/css" />
+  <style>
+    :root {
+      --primary: #1e3a8a;
+      --accent: #f97316;
+      --teal: #0d9488;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+    }
+    * { box-sizing: border-box; font-family: 'Vazirmatn', sans-serif; }
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      margin: 0;
+      padding: 24px 16px;
+      display: flex;
+      justify-content: center;
+      min-height: 100vh;
+    }
+    .container {
+      background: var(--card);
+      width: 100%;
+      max-width: 720px;
+      border-radius: 18px;
+      box-shadow: 0 12px 30px rgba(30, 58, 138, 0.08);
+      padding: 32px 28px;
+      border-top: 6px solid var(--primary);
+      align-self: flex-start;
+    }
+    .header-title {
+      font-size: 1.35rem;
+      color: var(--primary);
+      margin: 0 0 8px;
+      text-align: center;
+      font-weight: 800;
+    }
+    .header-sub {
+      font-size: 0.92rem;
+      color: var(--muted);
+      text-align: center;
+      margin: 0 0 28px;
+    }
+    .question-card {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      margin-bottom: 18px;
+    }
+    .q-category {
+      display: inline-block;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--teal);
+      background: #f0fdfa;
+      border: 1px solid #ccfbf1;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    .q-text {
+      font-size: 1.02rem;
+      font-weight: 700;
+      color: var(--text);
+      margin: 0 0 14px;
+      line-height: 1.7;
+    }
+    .options-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .option-btn {
+      background: var(--card);
+      border: 2px solid var(--border);
+      border-radius: 10px;
+      padding: 13px 16px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--text);
+      cursor: pointer;
+      text-align: right;
+      transition: all 0.2s ease;
+    }
+    .option-btn:hover {
+      background: #eff6ff;
+      border-color: var(--primary);
+      transform: translateY(-1px);
+    }
+    .option-btn.selected {
+      background: #eff6ff;
+      border-color: var(--primary);
+      color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(30, 58, 138, 0.12);
+    }
+    .submit-wrap {
+      margin-top: 24px;
+      text-align: center;
+    }
+    .submit-btn {
+      width: 100%;
+      background: var(--primary);
+      color: #ffffff;
+      border: none;
+      border-radius: 12px;
+      padding: 15px 24px;
+      font-size: 1.05rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.2s ease, transform 0.15s ease;
+    }
+    .submit-btn:hover:not(:disabled) {
+      background: #172554;
+      transform: translateY(-1px);
+    }
+    .submit-btn:disabled {
+      background: #94a3b8;
+      cursor: not-allowed;
+    }
+    .error-note {
+      color: #b91c1c;
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-top: 12px;
+      min-height: 22px;
+    }
+
+    .thank-you-box {
+      display: none;
+      text-align: center;
+      padding: 44px 20px;
+      background: #f0fdfa;
+      border: 1px solid #99f6e4;
+      border-radius: 16px;
+      margin-top: 10px;
+    }
+    .thank-you-icon {
+      width: 58px;
+      height: 58px;
+      line-height: 58px;
+      border-radius: 50%;
+      background: var(--teal);
+      color: #fff;
+      font-size: 1.8rem;
+      margin: 0 auto 16px;
+      font-weight: bold;
+    }
+    .thank-you-msg {
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: #0f766e;
+      margin: 0;
+      line-height: 1.8;
+    }
+
+    .admin-panel {
+      display: none;
+      margin-top: 16px;
+    }
+    .admin-q-card {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px 20px;
+      margin-bottom: 18px;
+    }
+    .admin-q-title {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin: 0 0 14px;
+      line-height: 1.6;
+    }
+    .result-item { margin-bottom: 14px; }
+    .result-item:last-child { margin-bottom: 0; }
+    .result-header {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 6px;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+    .progress-bg {
+      background: #e2e8f0;
+      height: 14px;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      transition: width 0.5s ease;
+      border-radius: 999px;
+    }
+    .bar-1 { background: var(--teal); }
+    .bar-2 { background: var(--accent); }
+    .bar-3 { background: var(--primary); }
+
+    .total-badge {
+      text-align: center;
+      background: #eff6ff;
+      color: var(--primary);
+      padding: 12px;
+      border-radius: 10px;
+      font-weight: 800;
+      margin: 20px 0 10px;
+    }
+    .status-msg {
+      text-align: center;
+      font-size: 0.9rem;
+      color: var(--teal);
+      font-weight: 600;
+      min-height: 22px;
+    }
+
+    .admin-bar {
+      margin-top: 28px;
+      padding-top: 16px;
+      border-top: 1px dashed #cbd5e1;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.85rem;
+    }
+    .admin-link {
+      background: none;
+      border: none;
+      color: var(--muted);
+      cursor: pointer;
+      text-decoration: underline;
+    }
+    .admin-link:hover { color: var(--primary); }
+    .reset-btn {
+      background: #fee2e2;
+      color: #b91c1c;
+      border: 1px solid #fecaca;
+      padding: 8px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 700;
+      display: none;
+    }
+    .reset-btn:hover { background: #fecaca; }
+    .live-indicator {
+      display: none;
+      align-items: center;
+      gap: 6px;
+      color: #dc2626;
+      font-weight: 700;
+    }
+    .dot {
+      height: 10px;
+      width: 10px;
+      background-color: #dc2626;
+      border-radius: 50%;
+      animation: pulse 1.5s infinite;
+    }
+    @keyframes pulse {
+      0% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(1.2); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+
+    /* پنجره مودال ورود مخفی مدرس */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      z-index: 1000;
+      justify-content: center;
+      align-items: center;
+      padding: 16px;
+    }
+    .modal-box {
+      background: var(--card);
+      width: 100%;
+      max-width: 390px;
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+      border-top: 5px solid var(--primary);
+    }
+    .modal-title {
+      margin: 0 0 8px;
+      font-size: 1.1rem;
+      font-weight: 800;
+      color: var(--primary);
+    }
+    .modal-desc {
+      margin: 0 0 16px;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+    .password-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+    .password-input {
+      width: 100%;
+      padding: 12px 14px 12px 42px;
+      border: 2px solid var(--border);
+      border-radius: 10px;
+      font-size: 1rem;
+      outline: none;
+      direction: ltr;
+      text-align: left;
+    }
+    .password-input:focus {
+      border-color: var(--primary);
+    }
+    .toggle-eye-btn {
+      position: absolute;
+      left: 10px;
+      background: none;
+      border: none;
+      color: var(--muted);
+      cursor: pointer;
+      font-size: 0.85rem;
+      font-weight: 700;
+      padding: 4px;
+    }
+    .modal-actions {
+      display: flex;
+      gap: 10px;
+      margin-top: 18px;
+    }
+    .modal-confirm-btn {
+      flex: 1;
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      padding: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .modal-cancel-btn {
+      background: #f1f5f9;
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 11px 16px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .modal-error {
+      color: #b91c1c;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-top: 10px;
+      min-height: 20px;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <h1 class="header-title">فرم ارزیابی و نظرسنجی کارگاه آموزشی تولید محتوای تعاملی بر پایه HTML</h1>
+  <p class="header-sub">لطفاً به ۵ سوال زیر پاسخ دهید تا به بهبود کیفیت دوره‌های آینده کمک کنید.</p>
+
+  <div id="surveyFormSection">
+    <div class="question-card" data-q="q1">
+      <span class="q-category">۱. کیفیت و نحوه تدریس مدرس</span>
+      <p class="q-text">کیفیت ارائه، بیان و تسلط مدرس در طول کارگاه را چگونه ارزیابی می‌کنید؟</p>
+      <div class="options-grid">
+        <button type="button" class="option-btn" data-val="opt1" onclick="selectOption('q1', 'opt1', this)">عالی و بسیار مسلط</button>
+        <button type="button" class="option-btn" data-val="opt2" onclick="selectOption('q1', 'opt2', this)">متوسط</button>
+        <button type="button" class="option-btn" data-val="opt3" onclick="selectOption('q1', 'opt3', this)">نیازمند بهبود</button>
+      </div>
+    </div>
+
+    <div class="question-card" data-q="q2">
+      <span class="q-category">۲. کاربردی بودن محتوای آموزشی</span>
+      <p class="q-text">محتوای ارائه شده (ساخت ابزارهای تعاملی HTML با هوش مصنوعی) را چقدر در کلاس درس خود کاربردی می‌دانید؟</p>
+      <div class="options-grid">
+        <button type="button" class="option-btn" data-val="opt1" onclick="selectOption('q2', 'opt1', this)">بسیار کاربردی و بلافاصله قابل استفاده</button>
+        <button type="button" class="option-btn" data-val="opt2" onclick="selectOption('q2', 'opt2', this)">تا حدی کاربردی</button>
+        <button type="button" class="option-btn" data-val="opt3" onclick="selectOption('q2', 'opt3', this)">کم‌کاربرد</button>
+      </div>
+    </div>
+
+    <div class="question-card" data-q="q3">
+      <span class="q-category">۳. تناسب زمان‌بندی کارگاه</span>
+      <p class="q-text">مدت‌زمان ۶۰ دقیقه‌ای کارگاه و ریتم ارائه مطالب را چگونه دیدید؟</p>
+      <div class="options-grid">
+        <button type="button" class="option-btn" data-val="opt1" onclick="selectOption('q3', 'opt1', this)">کاملاً مناسب و اندازه‌گیری‌شده</button>
+        <button type="button" class="option-btn" data-val="opt2" onclick="selectOption('q3', 'opt2', this)">فشرده (نیازمند زمان بیشتر)</button>
+        <button type="button" class="option-btn" data-val="opt3" onclick="selectOption('q3', 'opt3', this)">طولانی و خسته‌کننده</button>
+      </div>
+    </div>
+
+    <div class="question-card" data-q="q4">
+      <span class="q-category">۴. تمایل به ادامه دوره‌ها</span>
+      <p class="q-text">آیا تمایل دارید در کارگاه‌های پیشرفته‌تر (مانند ساخت شبیه‌سازهای تعاملی پیچیده) شرکت کنید؟</p>
+      <div class="options-grid">
+        <button type="button" class="option-btn" data-val="opt1" onclick="selectOption('q4', 'opt1', this)">بله، حتماً مشتاقم</button>
+        <button type="button" class="option-btn" data-val="opt2" onclick="selectOption('q4', 'opt2', this)">شاید</button>
+        <button type="button" class="option-btn" data-val="opt3" onclick="selectOption('q4', 'opt3', this)">خیر</button>
+      </div>
+    </div>
+
+    <div class="question-card" data-q="q5">
+      <span class="q-category">۵. توصیه کلی به سایر همکاران</span>
+      <p class="q-text">به‌طور کلی، چقدر شرکت در این کارگاه را به سایر معلمان و همکاران خود پیشنهاد می‌کنید؟</p>
+      <div class="options-grid">
+        <button type="button" class="option-btn" data-val="opt1" onclick="selectOption('q5', 'opt1', this)">۱۰۰٪ پیشنهاد می‌کنم</button>
+        <button type="button" class="option-btn" data-val="opt2" onclick="selectOption('q5', 'opt2', this)">پیشنهاد نمی‌کنم</button>
+      </div>
+    </div>
+
+    <div class="submit-wrap">
+      <button id="submitSurveyBtn" type="button" class="submit-btn" onclick="submitSurvey()">ثبت نهایی نظرات</button>
+      <div id="errorNote" class="error-note"></div>
+    </div>
+  </div>
+
+  <div id="thankYouBox" class="thank-you-box">
+    <div class="thank-you-icon">✓</div>
+    <p class="thank-you-msg">نظر ارزشمند شما با موفقیت ثبت شد.</p>
+  </div>
+
+  <div id="adminPanel" class="admin-panel">
+    <div id="adminChartsContainer"></div>
+    <div class="total-badge">تعداد کل پاسخ‌های ثبت‌شده: <span id="totalSubmissions">0</span></div>
+    <div id="adminStatusMsg" class="status-msg"></div>
+  </div>
+
+  <div class="admin-bar">
+    <button id="adminLoginBtn" type="button" class="admin-link" onclick="openPasswordModal()">ورود به پنل زنده مدرس</button>
+    <div id="liveBadge" class="live-indicator"><span class="dot"></span> نمایش زنده (به‌روزرسانی خودکار)</div>
+    <button id="resetBtn" type="button" class="reset-btn" onclick="resetVotes()">بازنشانی رای‌ها</button>
+  </div>
+</div>
+
+<!-- مودال ورود رمز مخفی -->
+<div id="passwordModal" class="modal-backdrop">
+  <div class="modal-box">
+    <h3 class="modal-title">ورود به پنل زنده مدرس</h3>
+    <p class="modal-desc">کد دسترسی را وارد کنید (حروف هنگام تایپ مخفی هستند).</p>
+    <div class="password-wrap">
+      <input id="adminPassInput" type="password" class="password-input" placeholder="••••••••" autocomplete="off" onkeydown="handlePassKeydown(event)">
+      <button type="button" class="toggle-eye-btn" onclick="togglePassVisibility()">نمایش</button>
+    </div>
+    <div id="modalError" class="modal-error"></div>
+    <div class="modal-actions">
+      <button id="confirmPassBtn" type="button" class="modal-confirm-btn" onclick="submitAdminLogin()">تایید و ورود</button>
+      <button type="button" class="modal-cancel-btn" onclick="closePasswordModal()">انصراف</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyozL1TrLb8wdPiaJJHO7LWpZiJxhZYxBODy9cwfATwoi6Qd9oN4UmgBkJtjacYYfdV/exec';
+
+  const QUESTIONS_META = [
+    {
+      id: 'q1',
+      title: '۱. کیفیت ارائه، بیان و تسلط مدرس در طول کارگاه را چگونه ارزیابی می‌کنید؟',
+      options: { opt1: 'عالی و بسیار مسلط', opt2: 'متوسط', opt3: 'نیازمند بهبود' }
+    },
+    {
+      id: 'q2',
+      title: '۲. محتوای ارائه شده (ساخت ابزارهای تعاملی HTML با هوش مصنوعی) را چقدر در کلاس درس خود کاربردی می‌دانید؟',
+      options: { opt1: 'بسیار کاربردی و بلافاصله قابل استفاده', opt2: 'تا حدی کاربردی', opt3: 'کم‌کاربرد' }
+    },
+    {
+      id: 'q3',
+      title: '۳. مدت‌زمان ۶۰ دقیقه‌ای کارگاه و ریتم ارائه مطالب را چگونه دیدید؟',
+      options: { opt1: 'کاملاً مناسب و اندازه‌گیری‌شده', opt2: 'فشرده (نیازمند زمان بیشتر)', opt3: 'طولانی و خسته‌کننده' }
+    },
+    {
+      id: 'q4',
+      title: '۴. آیا تمایل دارید در کارگاه‌های پیشرفته‌تر (مانند ساخت شبیه‌سازهای تعاملی پیچیده) شرکت کنید؟',
+      options: { opt1: 'بله، حتماً مشتاقم', opt2: 'شاید', opt3: 'خیر' }
+    },
+    {
+      id: 'q5',
+      title: '۵. به‌طور کلی، چقدر شرکت در این کارگاه را به سایر معلمان و همکاران خود پیشنهاد می‌کنید؟',
+      options: { opt1: '۱۰۰٪ پیشنهاد می‌کنم', opt2: 'پیشنهاد نمی‌کنم' }
+    }
+  ];
+
+  const selectedAnswers = { q1: null, q2: null, q3: null, q4: null, q5: null };
+  let isAdmin = false;
+  let adminPassword = '';
+  let liveInterval = null;
+
+  window.onload = () => {
+    renderAdminSkeleton();
+    if (localStorage.getItem('workshop_survey_submitted_v5') === 'true') {
+      showParticipantConfirmation();
+    }
+  };
+
+  function selectOption(qId, optKey, btnElement) {
+    selectedAnswers[qId] = optKey;
+    const card = btnElement.closest('.question-card');
+    card.querySelectorAll('.option-btn').forEach(b => b.classList.remove('selected'));
+    btnElement.classList.add('selected');
+    document.getElementById('errorNote').innerText = '';
+  }
+
+  async function submitSurvey() {
+    const missing = QUESTIONS_META.filter(q => !selectedAnswers[q.id]);
+    if (missing.length > 0) {
+      document.getElementById('errorNote').innerText = 'لطفاً به تمام ۵ سوال پاسخ دهید تا نظر شما ثبت شود.';
+      return;
+    }
+
+    const submitBtn = document.getElementById('submitSurveyBtn');
+    submitBtn.disabled = true;
+    submitBtn.innerText = 'در حال ثبت نظر...';
+
+    const answersJoined = QUESTIONS_META.map(q => `${q.id}_${selectedAnswers[q.id]}`).join(',');
+    const url = `${SCRIPT_URL}?action=vote&answers=${encodeURIComponent(answersJoined)}`;
+
+    try {
+      const response = await fetch(url);
+      const result = await response.json();
+
+      if (result && result.status === 'success') {
+        localStorage.setItem('workshop_survey_submitted_v5', 'true');
+        showParticipantConfirmation();
+      } else {
+        throw new Error(result && result.message ? result.message : 'ثبت ناموفق بود.');
+      }
+    } catch (err) {
+      submitBtn.disabled = false;
+      submitBtn.innerText = 'ثبت نهایی نظرات';
+      document.getElementById('errorNote').innerText = 'خطا در ارتباط با سرور. لطفاً دوباره تلاش کنید.';
+    }
+  }
+
+  function showParticipantConfirmation() {
+    document.getElementById('surveyFormSection').style.display = 'none';
+    document.getElementById('adminPanel').style.display = 'none';
+    document.getElementById('thankYouBox').style.display = 'block';
+  }
+
+  function openPasswordModal() {
+    const modal = document.getElementById('passwordModal');
+    const input = document.getElementById('adminPassInput');
+    input.type = 'password';
+    input.value = '';
+    document.getElementById('modalError').innerText = '';
+    modal.style.display = 'flex';
+    setTimeout(() => input.focus(), 50);
+  }
+
+  function closePasswordModal() {
+    document.getElementById('passwordModal').style.display = 'none';
+    document.getElementById('adminPassInput').value = '';
+  }
+
+  function togglePassVisibility() {
+    const input = document.getElementById('adminPassInput');
+    const btn = document.querySelector('.toggle-eye-btn');
+    if (input.type === 'password') {
+      input.type = 'text';
+      btn.innerText = 'مخفی';
+    } else {
+      input.type = 'password';
+      btn.innerText = 'نمایش';
+    }
+  }
+
+  function handlePassKeydown(event) {
+    if (event.key === 'Enter') {
+      submitAdminLogin();
+    } else if (event.key === 'Escape') {
+      closePasswordModal();
+    }
+  }
+
+  function renderAdminSkeleton() {
+    const container = document.getElementById('adminChartsContainer');
+    container.innerHTML = '';
+
+    QUESTIONS_META.forEach(q => {
+      const card = document.createElement('div');
+      card.className = 'admin-q-card';
+      let itemsHtml = '';
+      let idx = 1;
+
+      Object.entries(q.options).forEach(([optKey, label]) => {
+        const barClass = `bar-${idx}`;
+        itemsHtml += `
+          <div class="result-item">
+            <div class="result-header">
+              <span>${label}</span>
+              <span id="pct_${q.id}_${optKey}">0% (0 رای)</span>
+            </div>
+            <div class="progress-bg">
+              <div id="bar_${q.id}_${optKey}" class="progress-fill ${barClass}"></div>
+            </div>
+          </div>
+        `;
+        idx++;
+      });
+
+      card.innerHTML = `<h3 class="admin-q-title">${q.title}</h3>${itemsHtml}`;
+      container.appendChild(card);
+    });
+  }
+
+  async function fetchResults() {
+    if (!isAdmin || !adminPassword) return;
+    try {
+      const url = `${SCRIPT_URL}?action=login&pass=${encodeURIComponent(adminPassword)}`;
+      const response = await fetch(url);
+      const data = await response.json();
+
+      if (data.status === 'success') {
+        updateAdminCharts(data.counts, data.submissions);
+      } else {
+        isAdmin = false;
+        adminPassword = '';
+        if (liveInterval) clearInterval(liveInterval);
+        document.getElementById('adminPanel').style.display = 'none';
+        document.getElementById('liveBadge').style.display = 'none';
+        document.getElementById('resetBtn').style.display = 'none';
+        document.getElementById('adminLoginBtn').style.display = 'inline-block';
+        document.getElementById('surveyFormSection').style.display = 'block';
+        alert(data.message || 'رمز عبور نامعتبر است.');
+      }
+    } catch (err) {
+      console.error('خطا در دریافت آمار زنده:', err);
+    }
+  }
+
+  function updateAdminCharts(counts, submissions) {
+    document.getElementById('totalSubmissions').innerText = submissions;
+
+    QUESTIONS_META.forEach(q => {
+      const qCounts = (counts && counts[q.id]) ? counts[q.id] : {};
+      const qTotal = Object.keys(q.options).reduce((sum, key) => sum + (qCounts[key] || 0), 0);
+
+      Object.keys(q.options).forEach(optKey => {
+        const c = qCounts[optKey] || 0;
+        const pct = qTotal > 0 ? Math.round((c / qTotal) * 100) : 0;
+        const barEl = document.getElementById(`bar_${q.id}_${optKey}`);
+        const pctEl = document.getElementById(`pct_${q.id}_${optKey}`);
+        if (barEl) barEl.style.width = pct + '%';
+        if (pctEl) pctEl.innerText = `${pct}% (${c} رای)`;
+      });
+    });
+  }
+
+  async function submitAdminLogin() {
+    const input = document.getElementById('adminPassInput');
+    const pass = input.value;
+    if (!pass) {
+      document.getElementById('modalError').innerText = 'لطفاً رمز عبور را وارد کنید.';
+      return;
+    }
+
+    const confirmBtn = document.getElementById('confirmPassBtn');
+    confirmBtn.disabled = true;
+    confirmBtn.innerText = 'در حال بررسی...';
+    document.getElementById('modalError').innerText = '';
+
+    try {
+      const url = `${SCRIPT_URL}?action=login&pass=${encodeURIComponent(pass)}`;
+      const response = await fetch(url);
+      const data = await response.json();
+
+      if (data.status !== 'success') {
+        document.getElementById('modalError').innerText = data.message || 'رمز عبور نامعتبر است!';
+        input.value = '';
+        input.focus();
+        return;
+      }
+
+      adminPassword = pass;
+      isAdmin = true;
+      closePasswordModal();
+
+      document.getElementById('surveyFormSection').style.display = 'none';
+      document.getElementById('thankYouBox').style.display = 'none';
+      document.getElementById('adminPanel').style.display = 'block';
+      document.getElementById('adminLoginBtn').style.display = 'none';
+      document.getElementById('liveBadge').style.display = 'flex';
+      document.getElementById('resetBtn').style.display = 'inline-block';
+      document.getElementById('adminStatusMsg').innerText = 'پنل زنده مدرس فعال شد.';
+
+      updateAdminCharts(data.counts, data.submissions);
+
+      if (liveInterval) clearInterval(liveInterval);
+      liveInterval = setInterval(fetchResults, 4000);
+    } catch (err) {
+      document.getElementById('modalError').innerText = 'خطا در ارتباط با سرور هنگام بررسی رمز.';
+    } finally {
+      confirmBtn.disabled = false;
+      confirmBtn.innerText = 'تایید و ورود';
+    }
+  }
+
+  async function resetVotes() {
+    if (!isAdmin || !adminPassword) return;
+    if (!confirm('آیا مطمئن هستید که می‌خواهید تمام رای‌های ثبت‌شده پاک شوند؟')) return;
+
+    document.getElementById('adminStatusMsg').innerText = 'در حال بازنشانی رای‌ها...';
+    try {
+      const response = await fetch(`${SCRIPT_URL}?action=reset&pass=${encodeURIComponent(adminPassword)}`);
+      const data = await response.json();
+
+      if (data.status === 'success') {
+        localStorage.removeItem('workshop_survey_submitted_v5');
+        updateAdminCharts({}, 0);
+        document.getElementById('adminStatusMsg').innerText = data.message;
+      } else {
+        alert(data.message);
+        document.getElementById('adminStatusMsg').innerText = 'رمز عبور نامعتبر است.';
+      }
+    } catch (err) {
+      alert('خطا در ارتباط با سرور هنگام بازنشانی.');
+    }
+  }
+</script>
+
+</body>
+</html>
