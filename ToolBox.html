@@ -1,0 +1,825 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>جعبه ابزار معلم هوشمند | دکتر هوتی‌نژاد</title>
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #f8fafc;
+            --text-main: #0f172a;
+            --text-muted: #475569;
+            --card-bg: #ffffff;
+            --primary: #0b2f5c;
+            --primary-light: #1a4a7a;
+            --accent: #0d9488;
+            --cat1: #10b981;
+            --cat2: #f59e0b;
+            --cat3: #8b5cf6;
+            --cat4: #ef4444;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Vazirmatn', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text-main);
+            line-height: 1.7;
+            padding: 20px;
+            background-image: radial-gradient(#cbd5e1 1px, transparent 1px);
+            background-size: 22px 22px;
+        }
+
+        .container {
+            max-width: 1220px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 28px;
+            padding: 32px 24px;
+            background: linear-gradient(135deg, #0b2f5c 0%, #1a4a7a 100%);
+            color: #ffffff;
+            border-radius: 22px;
+            box-shadow: 0 10px 28px rgba(11, 47, 92, 0.18);
+        }
+
+        header h1 {
+            font-size: 2.1rem;
+            font-weight: 900;
+            margin-bottom: 8px;
+        }
+
+        header p.sub {
+            font-size: 1.05rem;
+            color: #e2e8f0;
+            margin-bottom: 12px;
+        }
+
+        header .author-badge {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.14);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            padding: 6px 16px;
+            border-radius: 999px;
+            font-size: 0.9rem;
+            color: #f8fafc;
+        }
+
+        .toolbar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            justify-content: space-between;
+            align-items: center;
+            background: #ffffff;
+            padding: 16px 20px;
+            border-radius: 16px;
+            box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
+            margin-bottom: 32px;
+            border: 1px solid #e2e8f0;
+        }
+
+        .search-box {
+            flex: 1 1 260px;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 10px 14px;
+            border-radius: 10px;
+            border: 1px solid #cbd5e1;
+            font-size: 0.95rem;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        .search-box input:focus {
+            border-color: var(--primary-light);
+        }
+
+        .filter-btns {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .filter-btn {
+            padding: 8px 14px;
+            border-radius: 10px;
+            border: 1px solid #cbd5e1;
+            background: #f8fafc;
+            color: var(--text-main);
+            font-size: 0.88rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .filter-btn.active,
+        .filter-btn:hover {
+            background: var(--primary);
+            color: #ffffff;
+            border-color: var(--primary);
+        }
+
+        .category-section {
+            margin-bottom: 38px;
+        }
+
+        .category-section.hidden {
+            display: none;
+        }
+
+        .cat-title {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.3rem;
+            font-weight: 900;
+            padding: 9px 20px;
+            border-radius: 14px;
+            color: #ffffff;
+            margin-bottom: 18px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        }
+
+        .cat-1 .cat-title { background: linear-gradient(135deg, #10b981, #047857); }
+        .cat-2 .cat-title { background: linear-gradient(135deg, #f59e0b, #b45309); }
+        .cat-3 .cat-title { background: linear-gradient(135deg, #8b5cf6, #5b21b6); }
+        .cat-4 .cat-title { background: linear-gradient(135deg, #ef4444, #be123c); }
+
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+            gap: 18px;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border-radius: 16px;
+            padding: 22px;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 4px 8px rgba(15, 23, 42, 0.04);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .card.hidden {
+            display: none;
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 14px 24px rgba(15, 23, 42, 0.09);
+            border-color: var(--primary-light);
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 6px;
+            height: 100%;
+            background: var(--cat-color);
+        }
+
+        .cat-1 .card { --cat-color: var(--cat1); }
+        .cat-2 .card { --cat-color: var(--cat2); }
+        .cat-3 .card { --cat-color: var(--cat3); }
+        .cat-4 .card { --cat-color: var(--cat4); }
+
+        .card h3 {
+            font-size: 1.15rem;
+            font-weight: 800;
+            color: var(--text-main);
+        }
+
+        .card p {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        .card .cta-tag {
+            align-self: flex-start;
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: var(--primary-light);
+            background: #eff6ff;
+            padding: 4px 10px;
+            border-radius: 8px;
+        }
+
+        /* Modal */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.72);
+            backdrop-filter: blur(4px);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.25s ease;
+            padding: 16px;
+        }
+
+        .modal-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .modal-content {
+            background: #ffffff;
+            width: 100%;
+            max-width: 820px;
+            max-height: 90vh;
+            border-radius: 20px;
+            padding: 28px;
+            overflow-y: auto;
+            position: relative;
+            transform: scale(0.95);
+            transition: all 0.25s ease;
+            box-shadow: 0 24px 48px rgba(0, 0, 0, 0.25);
+        }
+
+        .modal-overlay.active .modal-content {
+            transform: scale(1);
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            background: #ef4444;
+            color: #ffffff;
+            border: none;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            font-size: 1.15rem;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        .close-btn:hover {
+            transform: rotate(90deg);
+        }
+
+        .modal-content h2 {
+            color: var(--primary);
+            margin-bottom: 10px;
+            font-size: 1.45rem;
+            padding-left: 44px;
+        }
+
+        .modal-content .desc {
+            color: var(--text-muted);
+            margin-bottom: 18px;
+            border-bottom: 1px solid #e2e8f0;
+            padding-bottom: 14px;
+            font-size: 0.96rem;
+        }
+
+        .prompt-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .prompt-box {
+            background: #0f172a;
+            color: #f1f5f9;
+            padding: 20px;
+            border-radius: 14px;
+            font-family: 'Vazirmatn', monospace;
+            white-space: pre-wrap;
+            font-size: 0.92rem;
+            line-height: 1.85;
+            border: 1px solid #334155;
+        }
+
+        .copy-btn {
+            background: #2563eb;
+            color: #ffffff;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 0.9rem;
+            transition: background 0.2s;
+        }
+
+        .copy-btn:hover {
+            background: #1d4ed8;
+        }
+
+        .copy-btn.copied {
+            background: #10b981;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 44px;
+            padding: 18px;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        footer a {
+            color: var(--primary-light);
+            font-weight: 700;
+            text-decoration: none;
+            border-bottom: 1px dashed var(--primary-light);
+            transition: color 0.2s, border-color 0.2s;
+        }
+
+        footer a:hover {
+            color: var(--accent);
+            border-bottom-color: var(--accent);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>جعبه ابزار معلم هوشمند — پرامپت‌های ارتقایافته</h1>
+            <p class="sub">مجموعه ۱۲ پرامپت استاندارد برای تولید محتوای تعاملی، بازی‌های آموزشی و ارزشیابی وب‌محور</p>
+            <span class="author-badge">مدرس: دکتر مریم هوتی‌نژاد | سلسله نشست‌های تخصصی توسعه و ارتقا‌ء صلاحیت های معلمی</span>
+        </header>
+
+        <div class="toolbar">
+            <div class="search-box">
+                <input type="text" id="searchInput" placeholder="جستجوی ابزار یا مهارت (مثلاً: فلش‌کارت، آزمون، نمودار، زبان)..." oninput="applyFilters()">
+            </div>
+            <div class="filter-btns">
+                <button class="filter-btn active" data-cat="all" onclick="setCategory('all', this)">همه ابزارها (۱۲)</button>
+                <button class="filter-btn" data-cat="cat-1" onclick="setCategory('cat-1', this)">یادگیری و مطالعه</button>
+                <button class="filter-btn" data-cat="cat-2" onclick="setCategory('cat-2', this)">تمرین و تثبیت</button>
+                <button class="filter-btn" data-cat="cat-3" onclick="setCategory('cat-3', this)">ارزشیابی و سنجش</button>
+                <button class="filter-btn" data-cat="cat-4" onclick="setCategory('cat-4', this)">زبان انگلیسی</button>
+            </div>
+        </div>
+
+        <section class="category-section cat-1" data-cat="cat-1">
+            <div class="cat-title"><span>📖</span> مرحله اول: یادگیری و مطالعه</div>
+            <div class="cards-grid">
+                <div class="card" data-keywords="درسنامه تعاملی textbook مطالعه پیشرفت" onclick="openModal('textbook')">
+                    <div>
+                        <h3>۱. درسنامه تعاملی (Interactive Textbook)</h3>
+                        <p>درسنامه مرحله‌ای با نوار پیشرفت، باکس‌های نکته، تایید مطالعه در LocalStorage و خودارزیابی پایانی.</p>
+                    </div>
+                    <span class="cta-tag">مشاهده و کپی پرامپت ←</span>
+                </div>
+                <div class="card" data-keywords="فلش کارت سه بعدی flashcards مرور انیمیشن" onclick="openModal('flashcards')">
+                    <div>
+                        <h3>۲. فلش‌کارت‌های سه‌بعدی (3D Flashcards)</h3>
+                        <p>کارت‌های چرخشی سه‌بعدی برای مرور لغات، مفاهیم و فرمول‌ها با پیمایش مرحله‌ای و جشن پایان کار.</p>
+                    </div>
+                    <span class="cta-tag">مشاهده و کپی پرامپت ←</span>
+                </div>
+                <div class="card" data-keywords="نقشه ذهنی mind map جمع بندی مفاهیم" onclick="openModal('mindmap')">
+                    <div>
+                        <h3>۳. نقشه ذهنی تعاملی (Mind Map)</h3>
+                        <p>نمایش ساختار درختی مفاهیم حول موضوع مرکزی با پنل توضیحات و مثال برای هر زیرشاخه.</p>
+                    </div>
+                    <span class="cta-tag">مشاهده و کپی پرامپت ←</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="category-section cat-2" data-cat="cat-2">
+            <div class="cat-title"><span>✍️</span> مرحله دوم: تمرین و تثبیت</div>
+            <div class="cards-grid">
+                <div class="card" data-keywords="پازل تطبیق مفاهیم matching بازی درگ" onclick="openModal('matching')">
+                    <div>
+                        <h3>۴. پازل تطبیق مفاهیم (Matching Puzzle)</h3>
+                        <p>اتصال مفاهیم به تعاریف یا کلمات به معانی با بازخورد صوتی، شمارش خطا، تایمر و درصد دقت.</p>
+                    </div>
+                    <span class="cta-tag">مشاهده و کپی پرامپت ←</span>
+                </div>
+                <div class="card" data-keywords="مراحل حل مسئله step by step مرتب سازی ریاضی" onclick="openModal('stepbystep')">
+                    <div>
+                        <h3>۵. مراحل حل مسئله (Step-by-Step)</h3>
+                        <p>مرتب‌سازی گام‌های حل مسئله به ترتیب منطقی و آموزشی با تایید بصری و چالش بعدی.</p>
+                    </div>
+                    <span class="cta-tag">مشاهده و کپی پرامپت ←</span>
+                </div>
+                <div class="card" data-keywords="شبیه ساز ریاضی نمودار desmos jsxgraph chart" onclick="openModal('visualizer')">
+                    <div>
+                        <h3>۶. شبیه‌ساز تعاملی ریاضی (Interactive Simulator)</h3>
+                        <p>شبیه‌سازی زنده توابع، هندسه یا آمار با لغزنده‌های تغییر پارامتر و توضیح مفهومی زیر نمودار.</p>
+                    </div>
+                    <span class="cta-tag">مشاهده و کپی پرامپت ←</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="category-section cat-3" data-cat="cat-3">
+            <div class="cat-title"><span>📝</span> مرحله سوم: ارزشیابی و سنجش</div>
+            <div class="cards-grid">
+                <div class="card" data-keywords="آزمون درگ اند دراپ quiz نمره مدال" onclick="openModal('dragdrop')">
+                    <div>
+                        <h3>۷. آزمون درگ اند دراپ (Drag &amp; Drop Quiz)</h3>
+                        <p>آزمون تعاملی جای خالی با زمان‌سنج، نوار پیشرفت، محاسبه نمره از ۱۰۰، مدال و شروع مجدد.</p>
+                    </div>
+                    <span class="cta-tag">مشاهده و کپی پرامپت ←</span>
+                </div>
+                <div class="card" data-keywords="بانک سوالات هوشمند question bank بلوم دشواری" onclick="openModal('questionbank')">
+                    <div>
+                        <h3>۸. بانک سوالات هوشمند (Question Bank)</h3>
+                        <p>مجموعه سوالات متنوع در سطوح آسان، متوسط و سخت با فیلتر سطح دشواری و پاسخ تشریحی بازشونده.</p>
+                    </div>
+                    <span class="cta-tag">مشاهده و کپی پرامپت ←</span>
+                </div>
+                <div class="card" data-keywords="نظرسنجی کلاسی poll رای گیری درصد" onclick="openModal('poll')">
+                    <div>
+                        <h3>۹. نظرسنجی کلاسی (Class Poll)</h3>
+                        <p>رای‌گیری سریع کلاسی با نمایش زنده درصدها به صورت نوار پیشرفت و شمارش کل شرکت‌کنندگان.</p>
+                    </div>
+                    <span class="cta-tag">مشاهده و کپی پرامپت ←</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="category-section cat-4" data-cat="cat-4">
+            <div class="cat-title"><span>🇬🇧</span> دسته ویژه: آموزش زبان انگلیسی</div>
+            <div class="cards-grid">
+                <div class="card" data-keywords="درسنامه صوتی زبان انگلیسی تلفظ speech" onclick="openModal('eng_textbook')">
+                    <div>
+                        <h3>۱۰. درسنامه صوتی زبان (Audio Textbook)</h3>
+                        <p>درسنامه تعاملی با تلفظ صوتی کلمات و جملات، کنترل جنسیت و سرعت صدا و هایلایت متن.</p>
+                    </div>
+                    <span class="cta-tag">مشاهده و کپی پرامپت ←</span>
+                </div>
+                <div class="card" data-keywords="فلش کارت شنیداری لغات انگلیسی تلفظ" onclick="openModal('eng_flashcards')">
+                    <div>
+                        <h3>۱۱. فلش‌کارت شنیداری (Audio Flashcards)</h3>
+                        <p>فلش‌کارت‌های سه‌بعدی لغات همراه با مثال، تلفظ صوتی در دو روی کارت و تنظیمات سرعت و صدا.</p>
+                    </div>
+                    <span class="cta-tag">مشاهده و کپی پرامپت ←</span>
+                </div>
+                <div class="card" data-keywords="پازل شنیداری کلمات انگلیسی معنی" onclick="openModal('eng_matching')">
+                    <div>
+                        <h3>۱۲. پازل شنیداری کلمات (Audio Matching)</h3>
+                        <p>تطبیق واژگان انگلیسی با معادل فارسی همراه با شنیدن تلفظ، بازخورد موفقیت، تایمر و دقت.</p>
+                    </div>
+                    <span class="cta-tag">مشاهده و کپی پرامپت ←</span>
+                </div>
+            </div>
+        </section>
+
+        <footer>
+            طراحی و توسعه تخصصی: دکتر مریم هوتی نژاد، راهبر علمی کانال توسعه یادگیری | <a href="https://ble.ir/join/9soFcrfJNC" target="_blank" rel="noopener noreferrer">جهت عضویت در کانال کلیک نمائید.</a>
+        </footer>
+    </div>
+
+    <div class="modal-overlay" id="modalOverlay" onclick="closeModal(event)">
+        <div class="modal-content" onclick="event.stopPropagation()">
+            <button class="close-btn" onclick="closeModal(event)" aria-label="بستن">✕</button>
+            <h2 id="modalTitle">عنوان</h2>
+            <p class="desc" id="modalDesc">توضیحات</p>
+            <div class="prompt-header">
+                <h4>پرامپت مادر ارتقایافته (متغیرهای داخل [...] را متناسب با درس خود پر کنید):</h4>
+                <button class="copy-btn" id="copyBtn" onclick="copyPrompt()">کپی پرامپت</button>
+            </div>
+            <div class="prompt-box" id="promptText"></div>
+        </div>
+    </div>
+
+    <script>
+        var promptsData = {
+            textbook: {
+                title: "۱. درسنامه تعاملی (Interactive Textbook)",
+                desc: "مناسب برای تبدیل متن کتاب درسی به یک صفحه مطالعه فعال با ردگیری پیشرفت دانش‌آموز.",
+                prompt: [
+                    "[نقش تو]",
+                    "تو یک طراح ارشد تجربه کاربری (UX/UI) و برنامه‌نویس فرانت‌اند متخصص وب‌اپلیکیشن‌های آموزشی هستی.",
+                    "",
+                    "[مشخصات آموزشی]",
+                    "- درس: [نام درس] | پایه: [پایه تحصیلی] | موضوع: [نام موضوع]",
+                    "- سطح مخاطب: دانش‌آموز [مقطع/سن]",
+                    "",
+                    "[الزامات فنی و طراحی]",
+                    "- خروجی در یک فایل HTML واحد، کاملاً راست‌چین (RTL) و با فونت Vazirmatn باشد.",
+                    "- یک نوار پیشرفت (Progress Bar) در بالای صفحه قرار بده که با اسکرول و تکمیل بخش‌ها پر شود.",
+                    "- محتوا را به ۳ یا ۴ ایستگاه کوتاه و منظم تقسیم کن و از کارت‌ها و باکس‌های نکته کلیدی (Callout) استفاده کن.",
+                    "- برای هر ایستگاه دکمه «فهمیدم» با تیک سبز و ذخیره‌سازی وضعیت در localStorage قرار بده.",
+                    "- در پایان، یک خودارزیابی کوتاه (۳ سوال بله/خیر) همراه با بازخورد فوری بساز.",
+                    "- تمام کدهای CSS و JavaScript در همین فایل باشند و بدون خطای کنسول اجرا شوند."
+                ].join("\n")
+            },
+            flashcards: {
+                title: "۲. فلش‌کارت‌های سه‌بعدی (3D Flashcards)",
+                desc: "ابزار مرور سریع و بازی‌وار برای لغات، تعاریف، فرمول‌ها و نکات کلیدی.",
+                prompt: [
+                    "[نقش تو]",
+                    "تو طراح بازی‌های آموزشی (Gamification) و متخصص انیمیشن‌های مدرن CSS و JavaScript هستی.",
+                    "",
+                    "[مشخصات آموزشی]",
+                    "- مبحث: [نام مبحث] | درس: [نام درس] | پایه: [پایه تحصیلی]",
+                    "",
+                    "[الزامات فنی و طراحی]",
+                    "- خروجی تک‌فایل HTML، راست‌چین (RTL) و با فونت Vazirmatn باشد.",
+                    "- حداقل ۶ کارت آموزشی با طراحی کارت بازی (سایه ملایم، گوشه‌های گرد و شمارنده کارت مثلاً ۲ از ۶) بساز.",
+                    "- با کلیک روی هر کارت، انیمیشن چرخش سه‌بعدی (transform: rotateY(180deg)) اجرا شود تا روی کارت (سوال/مفهوم) به پشت کارت (پاسخ/توضیح) برود.",
+                    "- دکمه‌های «کارت قبلی» و «کارت بعدی» و دکمه «برگرداندن کارت» را اضافه کن.",
+                    "- پس از بررسی همه کارت‌ها، یک پیام تشویقی همراه با افکت جشن (canvas-confetti) نمایش بده."
+                ].join("\n")
+            },
+            mindmap: {
+                title: "۳. نقشه ذهنی تعاملی (Mind Map)",
+                desc: "مناسب برای جمع‌بندی فصل و نشان دادن ارتباط منطقی بین مفاهیم اصلی و فرعی.",
+                prompt: [
+                    "[نقش تو]",
+                    "تو برنامه‌نویس مسلط به گرافیک وب (SVG / Canvas / D3 / jsPlumb) و طراح رابط کاربری آموزشی هستی.",
+                    "",
+                    "[مشخصات آموزشی]",
+                    "- درس: [نام درس] | موضوع جمع‌بندی: [نام موضوع]",
+                    "",
+                    "[الزامات فنی و طراحی]",
+                    "- خروجی تک‌فایل HTML، راست‌چین (RTL) و واکنش‌گرا (Responsive) باشد.",
+                    "- یک گره مرکزی برای موضوع اصلی و ۵ زیرشاخه مرتبط با خطوط ارتباطی واضح طراحی کن.",
+                    "- با هاور (Hover) روی گره‌ها، تغییر رنگ و بزرگ‌نمایی ملایم ایجاد کن.",
+                    "- با کلیک روی هر زیرشاخه، یک پنل کناری (Sidebar) یا مودال باز شود و توضیح کوتاه، نکته کلیدی و یک مثال کلاسی نشان دهد."
+                ].join("\n")
+            },
+            matching: {
+                title: "۴. پازل تطبیق مفاهیم (Matching Puzzle)",
+                desc: "تمرین فعال برای وصل کردن مفاهیم مرتبط (مانند مفهوم و مثال، یا واژه و تعریف).",
+                prompt: [
+                    "[نقش تو]",
+                    "تو طراح بازی‌های تعاملی آموزشی و برنامه‌نویس JavaScript هستی.",
+                    "",
+                    "[مشخصات آموزشی]",
+                    "- موضوع: [نام موضوع] | تعداد جفت‌ها: [مثلاً ۶ جفت]",
+                    "",
+                    "[الزامات فنی و طراحی]",
+                    "- خروجی تک‌فایل HTML، راست‌چین (RTL) و با فونت Vazirmatn باشد.",
+                    "- قابلیت تطبیق را با Drag & Drop (با SortableJS یا تعامل لمسی/کلیکی ساده و روان) پیاده‌سازی کن.",
+                    "- جفت‌های درست سبز شده و قفل شوند و یک صدای ملایم موفقیت با Web Audio API پخش شود؛ در صورت خطا، بازخورد واضح بده.",
+                    "- تایمر، شمارنده خطا و در پایان گزارش نهایی شامل درصد دقت و دکمه بازی مجدد نمایش بده."
+                ].join("\n")
+            },
+            stepbystep: {
+                title: "۵. مراحل حل مسئله (Step-by-Step)",
+                desc: "تقویت ترتیب منطقی و الگوریتمی در حل مسائل ریاضی، علوم یا فرآیندهای گام‌به‌گام.",
+                prompt: [
+                    "[نقش تو]",
+                    "تو معلم متخصص در حل مسئله گام‌به‌گام و برنامه‌نویس وب تعاملی هستی.",
+                    "",
+                    "[مشخصات آموزشی]",
+                    "- درس: [نام درس] | مبحث: [نام مبحث] | پایه: [پایه تحصیلی]",
+                    "",
+                    "[الزامات فنی و طراحی]",
+                    "- خروجی تک‌فایل HTML، راست‌چین (RTL) و با فونت Vazirmatn باشد.",
+                    "- صورت مسئله را در بالا قرار بده و ۴ تا ۵ مرحله حل را به صورت کارت‌های درهم‌ریخته نمایش بده.",
+                    "- کاربر بتواند کارت‌ها را جابه‌جا کند و با دکمه «بررسی ترتیب»، صحت چیدمان را بسنجد.",
+                    "- در صورت درست بودن ترتیب، کارت‌ها سبز شوند، صدای موفقیت پخش شود و دکمه «مسئله بعدی» فعال گردد."
+                ].join("\n")
+            },
+            visualizer: {
+                title: "۶. شبیه‌ساز تعاملی ریاضی (Interactive Simulator)",
+                desc: "آزمایشگاه بصری برای دیدن اثر تغییر متغیرها بر نمودار یا شکل هندسی به صورت زنده.",
+                prompt: [
+                    "[نقش تو]",
+                    "تو یک تیم شامل معلم ریاضی/آمار، طراح تعامل آموزشی و برنامه‌نویس ارشد فرانت‌اند هستی.",
+                    "",
+                    "[مشخصات آموزشی]",
+                    "- موضوع: [مثلاً تابع درجه دوم / مثلثات / دوران و تقارن / نمودار آماری]",
+                    "- پایه تحصیلی: [پایه تحصیلی] | هدف یادگیری: [هدف آموزشی]",
+                    "",
+                    "[الزامات فنی و کتابخانه‌ها]",
+                    "- خروجی تک‌فایل HTML، راست‌چین (RTL)، واکنش‌گرا و با فونت Vazirmatn باشد.",
+                    "- متناسب با موضوع، از کتابخانه مناسب استفاده کن: Chart.js برای نمودارهای آماری، JSXGraph برای هندسه پویا، یا Desmos API / Canvas برای توابع و شبیه‌سازی.",
+                    "- یک پنل کنترل با لغزنده (Range Slider) یا ورودی عددی برای تغییر پارامترها بساز تا خروجی به صورت زنده (Real-time) تغییر کند.",
+                    "- زیر نمودار، یک بخش «نکته آموزشی» قرار بده که رابطه تغییر پارامترها و نتیجه را ساده توضیح دهد."
+                ].join("\n")
+            },
+            dragdrop: {
+                title: "۷. آزمون درگ اند دراپ (Drag & Drop Quiz)",
+                desc: "ارزشیابی تعاملی جای خالی با نمره‌دهی خودکار، زمان‌سنج و بازخورد انگیزشی.",
+                prompt: [
+                    "[نقش تو]",
+                    "تو طراح آزمون‌های تعاملی آموزشی و برنامه‌نویس JavaScript هستی.",
+                    "",
+                    "[مشخصات آموزشی]",
+                    "- موضوع آزمون: [نام موضوع] | تعداد جای خالی: [تعداد سوالات/جای خالی]",
+                    "",
+                    "[الزامات فنی و طراحی]",
+                    "- خروجی تک‌فایل HTML، راست‌چین (RTL) و با فونت Vazirmatn باشد.",
+                    "- نوار پیشرفت، تایمر شمارش معکوس، جایگاه‌های خالی و کارت‌های گزینه در پایین صفحه بساز.",
+                    "- امکان جابه‌جایی گزینه‌ها به جای خالی را با SortableJS یا تعامل کلیک/درگ روان فراهم کن.",
+                    "- در پایان، نمره از ۱۰۰، تعداد درست/غلط، مدال سطح عملکرد و (برای نمرات بالای ۸۰) افکت confetti نمایش بده و دکمه «شروع مجدد» بگذار."
+                ].join("\n")
+            },
+            questionbank: {
+                title: "۸. بانک سوالات هوشمند (Question Bank)",
+                desc: "مجموعه سوالات سطح‌بندی‌شده (آسان، متوسط، سخت) برای تمرین، مرور یا ارزشیابی تکوینی.",
+                prompt: [
+                    "[نقش تو]",
+                    "تو معلم متخصص طراحی سوال استاندارد (مبتنی بر سطوح شناختی بلوم) و برنامه‌نویس وب هستی.",
+                    "",
+                    "[مشخصات آموزشی]",
+                    "- درس: [نام درس] | فصل: [نام فصل] | پایه: [پایه تحصیلی]",
+                    "",
+                    "[الزامات فنی و طراحی]",
+                    "- خروجی تک‌فایل HTML، راست‌چین (RTL) و با فونت Vazirmatn باشد.",
+                    "- حداقل ۱۰ سوال متنوع (چهارگزینه‌ای، جای خالی و تشریحی) در سه سطح «آسان»، «متوسط» و «سخت» با برچسب رنگی متفاوت بساز.",
+                    "- فیلتر سطح دشواری در بالای صفحه قرار بده تا معلم یا دانش‌آموز بتواند سطوح را جداگانه ببیند.",
+                    "- هر سوال دکمه «مشاهده پاسخ» داشته باشد که پاسخ درست و توضیح کوتاه را به صورت Accordion باز کند."
+                ].join("\n")
+            },
+            poll: {
+                title: "۹. نظرسنجی کلاسی (Class Poll)",
+                desc: "ابزار مشارکت سریع کلاسی برای سنجش نظر، پیش‌فرض ذهنی یا درک فوری یک مفهوم.",
+                prompt: [
+                    "[نقش تو]",
+                    "تو توسعه‌دهنده وب و متخصص نمایش داده‌های تعاملی هستی.",
+                    "",
+                    "[مشخصات آموزشی]",
+                    "- سوال نظرسنجی: [متن سوال کلاسی] | گزینه‌ها: [گزینه ۱، گزینه ۲، گزینه ۳]",
+                    "",
+                    "[الزامات فنی و طراحی]",
+                    "- خروجی تک‌فایل HTML، راست‌چین (RTL) و با فونت Vazirmatn باشد.",
+                    "- سوال را در بالا و گزینه‌ها را به صورت دکمه‌های تعاملی با افکت Hover قرار بده.",
+                    "- با ثبت رای، درصد هر گزینه با نوار پیشرفت رنگی (Progress Bar) نمایش داده شود و تعداد کل رای‌ها به‌روزرسانی گردد.",
+                    "- دکمه «بازنشانی رای‌ها» برای استفاده مجدد در کلاس‌های مختلف اضافه کن."
+                ].join("\n")
+            },
+            eng_textbook: {
+                title: "۱۰. درسنامه صوتی زبان (Audio Textbook)",
+                desc: "مناسب آموزش زبان انگلیسی با تلفظ صوتی، تنظیم سرعت و هایلایت کلمات یا جملات.",
+                prompt: [
+                    "[نقش تو]",
+                    "تو برنامه‌نویس ارشد فرانت‌اند و متخصص آموزش زبان انگلیسی (TESOL) هستی.",
+                    "",
+                    "[مشخصات آموزشی]",
+                    "- درس: [نام درس] | سطح/پایه: [سطح زبان یا پایه تحصیلی]",
+                    "",
+                    "[الزامات فنی و طراحی]",
+                    "- خروجی تک‌فایل HTML، راست‌چین (RTL) برای توضیح فارسی و چپ‌چین (LTR) برای متن و واژگان انگلیسی با فونت Vazirmatn باشد.",
+                    "- در بخش‌های واژگان، گرامر و متن کوتاه، کنار هر کلمه یا جمله دکمه بلندگو با Web Speech API (speechSynthesis) قرار بده.",
+                    "- یک پنل کنترل صدا در بالا بساز شامل: انتخاب صدای موجود در مرورگر (مرد/زن در صورت وجود) و لغزنده سرعت از ۰.۵ تا ۱.۵.",
+                    "- هنگام پخش صدا، عبارت یا کلمه در حال خوانده شدن را به صورت بصری هایلایت کن."
+                ].join("\n")
+            },
+            eng_flashcards: {
+                title: "۱۱. فلش‌کارت شنیداری (Audio Flashcards)",
+                desc: "ترکیب فلش‌کارت سه‌بعدی و تلفظ صوتی برای یادگیری دقیق واژگان انگلیسی همراه با مثال.",
+                prompt: [
+                    "[نقش تو]",
+                    "تو طراح بازی‌های آموزشی و متخصص انیمیشن CSS و JavaScript هستی.",
+                    "",
+                    "[مشخصات آموزشی]",
+                    "- مبحث واژگان: [نام مبحث یا درس] | تعداد کارت: حداقل ۶ کارت",
+                    "",
+                    "[الزامات فنی و طراحی]",
+                    "- خروجی تک‌فایل HTML، راست‌چین (RTL) با چپ‌چین بودن واژه و جمله انگلیسی و فونت Vazirmatn باشد.",
+                    "- روی کارت واژه انگلیسی (و آیکون/نماد مرتبط) و پشت کارت معنی فارسی و یک جمله مثال کوتاه قرار بده.",
+                    "- چرخش سه‌بعدی (3D Flip) با کلیک روی کارت انجام شود و دکمه بلندگو در رو و پشت کارت، تلفظ را با speechSynthesis پخش کند (بدون اینکه کلیک بلندگو کارت را تصادفی بچرخاند).",
+                    "- در بالا پنل تنظیم سرعت (۰.۵ تا ۱.۵) و انتخاب صدا قرار بده."
+                ].join("\n")
+            },
+            eng_matching: {
+                title: "۱۲. پازل شنیداری کلمات (Audio Matching)",
+                desc: "بازی تطبیق واژه انگلیسی و معنی فارسی همراه با شنیدن تلفظ صحیح هر واژه.",
+                prompt: [
+                    "[نقش تو]",
+                    "تو طراح بازی‌های تعاملی وب و برنامه‌نویس JavaScript هستی.",
+                    "",
+                    "[مشخصات آموزشی]",
+                    "- موضوع واژگان: [نام مبحث] | تعداد جفت‌ها: [مثلاً ۶ یا ۸ واژه]",
+                    "",
+                    "[الزامات فنی و طراحی]",
+                    "- خروجی تک‌فایل HTML، راست‌چین (RTL) و با فونت Vazirmatn باشد.",
+                    "- واژگان انگلیسی و معانی فارسی را به صورت جفت‌سازی تعاملی (SortableJS یا تعامل کلیک/درگ) ارائه بده.",
+                    "- کنار هر واژه انگلیسی دکمه پخش تلفظ با speechSynthesis قرار بده و یک پنل تنظیم سرعت و صدا در بالا بگذار.",
+                    "- تطبیق درست را با رنگ سبز، قفل شدن و صدای موفقیت (Web Audio API) همراه کن و در پایان زمان، خطاها و درصد دقت را نمایش بده."
+                ].join("\n")
+            }
+        };
+
+        var currentPromptText = "";
+        var activeCategory = "all";
+
+        function openModal(key) {
+            var data = promptsData[key];
+            if (!data) return;
+
+            document.getElementById("modalTitle").textContent = data.title;
+            document.getElementById("modalDesc").textContent = data.desc;
+            document.getElementById("promptText").textContent = data.prompt;
+            currentPromptText = data.prompt;
+
+            var copyBtn = document.getElementById("copyBtn");
+            copyBtn.textContent = "کپی پرامپت";
+            copyBtn.classList.remove("copied");
+
+            document.getElementById("modalOverlay").classList.add("active");
+        }
+
+        function closeModal(e) {
+            if (e) e.preventDefault();
+            document.getElementById("modalOverlay").classList.remove("active");
+        }
+
+        function copyPrompt() {
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(currentPromptText).then(function () {
+                    markCopied();
+                }).catch(function () {
+                    fallbackCopy();
+                });
+            } else {
+                fallbackCopy();
+            }
+        }
+
+        function fallbackCopy() {
+            var ta = document.createElement("textarea");
+            ta.value = currentPromptText;
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand("copy");
+            document.body.removeChild(ta);
+            markCopied();
+        }
+
+        function markCopied() {
+            var copyBtn = document.getElementById("copyBtn");
+            copyBtn.textContent = "کپی شد ✓";
+            copyBtn.classList.add("copied");
+            setTimeout(function () {
+                copyBtn.textContent = "کپی پرامپت";
+                copyBtn.classList.remove("copied");
+            }, 2000);
+        }
+
+        function setCategory(cat, btnEl) {
+            activeCategory = cat;
+            var buttons = document.querySelectorAll(".filter-btn");
+            for (var i = 0; i < buttons.length; i++) {
+                buttons[i].classList.remove("active");
+            }
+            if (btnEl) btnEl.classList.add("active");
+            applyFilters();
+        }
+
+        function applyFilters() {
+            var query = document.getElementById("searchInput").value.trim().toLowerCase();
+            var sections = document.querySelectorAll(".category-section");
+
+            for (var s = 0; s < sections.length; s++) {
+                var sec = sections[s];
+                var secCat = sec.getAttribute("data-cat");
+                var catMatches = (activeCategory === "all" || activeCategory === secCat);
+
+                if (!catMatches) {
+                    sec.classList.add("hidden");
+                    continue;
+                }
+
+                sec.classList.remove("hidden");
+                var cards = sec.querySelectorAll(".card");
+                var visibleCount = 0;
+
+                for (var c = 0; c < cards.length; c++) {
+                    var card = cards[c];
+                    var text = (card.textContent + " " + (card.getAttribute("data-keywords") || "")).toLowerCase();
+                    if (!query || text.indexOf(query) !== -1) {
+                        card.classList.remove("hidden");
+                        visibleCount++;
+                    } else {
+                        card.classList.add("hidden");
+                    }
+                }
+
+                if (visibleCount === 0) {
+                    sec.classList.add("hidden");
+                }
+            }
+        }
+    </script>
+</body>
+</html>
